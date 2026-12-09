@@ -1,0 +1,67 @@
+[
+  {
+    "orderId": "KP-261101",
+    "createdAt": "2026-11-23T14:20:00.000Z",
+    "customer": {
+      "name": "Budi Santoso",
+      "phone": "081234567890",
+      "address": "Jl. Melati No. 12, RT 03/RW 05, Tebet, Jakarta Selatan, 12810",
+      "courier": "J&T Express",
+      "notes": "Tolong packing rapi ya kak"
+    },
+    "items": [
+      {
+        "productId": "kp-combed30s",
+        "name": "Kaos Polos Cotton Combed 30s Premium",
+        "color": "Hitam Reaktif",
+        "size": "L",
+        "quantity": 3,
+        "price": 35000,
+        "subtotal": 105000
+      },
+      {
+        "productId": "kp-combed30s",
+        "name": "Kaos Polos Cotton Combed 30s Premium",
+        "color": "Putih Bersih",
+        "size": "XL",
+        "quantity": 2,
+        "price": 35000,
+        "subtotal": 70000
+      }
+    ],
+    "totalItems": 5,
+    "totalPrice": 175000,
+    "shippingCost": 15000,
+    "grandTotal": 190000,
+    "paymentMethod": "Transfer Bank (BCA)",
+    "status": "Diproses"
+  },
+  {
+    "orderId": "KP-261102",
+    "createdAt": "2026-11-24T02:15:00.000Z",
+    "customer": {
+      "name": "Rina Marlina",
+      "phone": "085712348899",
+      "address": "Komplek Perumahan Indah Blok C3 No 8, Bandung",
+      "courier": "SiCepat",
+      "notes": "Warna navy jangan sampai salah"
+    },
+    "items": [
+      {
+        "productId": "kp-oversize20s",
+        "name": "Kaos Polos Heavyweight Oversize Fit 20s",
+        "color": "Hitam Jetblack",
+        "size": "XL",
+        "quantity": 2,
+        "price": 55000,
+        "subtotal": 110000
+      }
+    ],
+    "totalItems": 2,
+    "totalPrice": 110000,
+    "shippingCost": 12000,
+    "grandTotal": 122000,
+    "paymentMethod": "QRIS",
+    "status": "Menunggu Pembayaran"
+  }
+]

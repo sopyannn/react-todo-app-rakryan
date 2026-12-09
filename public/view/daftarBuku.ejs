@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="daftar-buku-body">
+    <h1>Daftar Buku</h1>
+    <div class="cart-container">
+        <% bukuList.forEach(buku => { %>
+        <div class="cart-item">
+            <img src="/img/<%= buku.foto %>" alt="Foto Buku" width="100">
+            <div class="cart-item-info">
+                <p><strong>Judul:</strong> <%= buku.judul %></p>
+                <p><strong>Pengarang:</strong> <%= buku.pengarang %></p>
+                <p><strong>Penerbit:</strong> <%= buku.penerbit %></p>
+                <p><strong>Stok:</strong> <%= buku.stok %></p>
+            </div>
+            <a href="/buku/edit/<%= buku._id %>" class="btn btn-primary">Update</a>
+            <a href="/buku/delete/<%= buku._id %>" class="btn btn-primary">Delete</a>
+        </div>
+        <% }); %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.list {
+    margin-top: 20px;
+}
+
+.item {
+    background: white;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5x;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selesai {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.btn-hapus {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}

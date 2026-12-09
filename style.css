@@ -1,0 +1,13 @@
+.login-body, .register-body, .edit-buku-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.register-container, .login-container, .tambah-buku-container, .edit-buku-container {
+    width: 1000px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+}

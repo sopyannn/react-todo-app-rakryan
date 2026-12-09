@@ -1,0 +1,210 @@
+[
+  {
+    "id": "kp-combed30s",
+    "name": "Kaos Polos Cotton Combed 30s Premium",
+    "category": "Lengan Pendek",
+    "material": "100% Ring Spun Combed Cotton 30s",
+    "gramasi": "140 - 150 gr/m2",
+    "price": 35000,
+    "originalPrice": 45000,
+    "rating": 4.9,
+    "soldCount": 2480,
+    "badge": "Terlaris",
+    "featured": true,
+    "description": "Kaos polos standar distro dengan bahan 100% cotton combed 30s kualitas ekspor. Bahan adem, lembut, menyerap keringat dengan baik, dan tidak panas saat dipakai beraktivitas seharian. Jahitan rantai pada pundak dan leher sangat rapi dan kokoh. Pewarnaan reaktif sehingga aman untuk dicuci berkali-kali tanpa luntur dan sangat cocok untuk segala jenis sablon (DTF, plastisol, discharge, polyflex).",
+    "features": [
+      "100% Katun Combed 30s Reaktif",
+      "Jahitan Rantai Standar Distro & Overdeck 3 Jarum",
+      "Kerah O-Neck Rib Katun Tidak Mudah Melar",
+      "Siap Sablon Manual / DTF / Bordir",
+      "Label Tanpa Merk (Tear Away) - Cocok Untuk Reseller/Brand Sendiri"
+    ],
+    "sizes": ["S", "M", "L", "XL", "XXL", "3XL"],
+    "colors": [
+      { "name": "Hitam Reaktif", "hex": "#111827", "code": "black" },
+      { "name": "Putih Bersih", "hex": "#f8fafc", "code": "white" },
+      { "name": "Navy Blue", "hex": "#1e3a8a", "code": "navy" },
+      { "name": "Maroon", "hex": "#881337", "code": "maroon" },
+      { "name": "Hijau Botol", "hex": "#064e3b", "code": "forest" },
+      { "name": "Mustard Yellow", "hex": "#ca8a04", "code": "mustard" },
+      { "name": "Abu Misty", "hex": "#94a3b8", "code": "grey" },
+      { "name": "Sage Green", "hex": "#4d7c0f", "code": "sage" }
+    ],
+    "stock": {
+      "S": 120,
+      "M": 250,
+      "L": 310,
+      "XL": 280,
+      "XXL": 95,
+      "3XL": 50
+    }
+  },
+  {
+    "id": "kp-combed24s",
+    "name": "Kaos Polos Cotton Combed 24s Tebal",
+    "category": "Lengan Pendek",
+    "material": "100% Super Soft Cotton Combed 24s",
+    "gramasi": "175 - 185 gr/m2",
+    "price": 42000,
+    "originalPrice": 52000,
+    "rating": 4.9,
+    "soldCount": 1640,
+    "badge": "Pilihan Terbaik",
+    "featured": true,
+    "description": "Bagi Anda yang menyukai kaos dengan ketebalan sedang namun tetap adem dan jatuh di badan. Menggunakan benang combed 24s dengan rajutan rapat dan permukaan kain halus tanpa bulu berlebih. Sangat awet dicuci berkali-kali dan tidak menerawang saat dipakai.",
+    "features": [
+      "Bahan Lebih Tebal & Mantap (Gramasi 180 gr/m2)",
+      "Tidak Menerawang, Jahitan Rantai Dobel",
+      "Pewarnaan Reaktif Tidak Luntur",
+      "Serap Keringat Cepat & Nyaman Seharian"
+    ],
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Hitam Reaktif", "hex": "#111827", "code": "black" },
+      { "name": "Putih Solid", "hex": "#f8fafc", "code": "white" },
+      { "name": "Navy Blue", "hex": "#1e3a8a", "code": "navy" },
+      { "name": "Dark Grey", "hex": "#334155", "code": "darkgrey" },
+      { "name": "Coklat Kopi", "hex": "#451a03", "code": "brown" }
+    ],
+    "stock": {
+      "S": 85,
+      "M": 190,
+      "L": 220,
+      "XL": 140,
+      "XXL": 60
+    }
+  },
+  {
+    "id": "kp-oversize20s",
+    "name": "Kaos Polos Heavyweight Oversize Fit 20s",
+    "category": "Oversize",
+    "material": "100% Heavyweight Cotton Combed 20s",
+    "gramasi": "210 - 220 gr/m2",
+    "price": 55000,
+    "originalPrice": 70000,
+    "rating": 4.8,
+    "soldCount": 980,
+    "badge": "Trendy",
+    "featured": true,
+    "description": "Model potongan Boxy / Oversized fit kekinian ala streetwear Korea dan Jepang. Kerah tebal (rib 2.5cm) dengan drop shoulder yang memberikan siluet badan lebih proporsional dan santai. Bahan 20s tebal, kokoh, dan bertekstur mewah.",
+    "features": [
+      "Pola Boxy Oversized Drop Shoulder",
+      "Kerah Tebal 2.5cm (Mock Neck Style)",
+      "Bahan Tebal Heavyweight 20s",
+      "Style Streetwear & Urban Fashion"
+    ],
+    "sizes": ["M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Hitam Jetblack", "hex": "#09090b", "code": "jetblack" },
+      { "name": "Off White / Broken White", "hex": "#f5f5f4", "code": "offwhite" },
+      { "name": "Sand Beige", "hex": "#d6d3d1", "code": "sand" },
+      { "name": "Army Green", "hex": "#3f4f34", "code": "army" }
+    ],
+    "stock": {
+      "M": 90,
+      "L": 140,
+      "XL": 110,
+      "XXL": 45
+    }
+  },
+  {
+    "id": "kp-longsleeve",
+    "name": "Kaos Polos Lengan Panjang (Long Sleeve Rib)",
+    "category": "Lengan Panjang",
+    "material": "100% Cotton Combed 30s",
+    "gramasi": "150 gr/m2",
+    "price": 44000,
+    "originalPrice": 55000,
+    "rating": 4.8,
+    "soldCount": 820,
+    "badge": "Populer",
+    "featured": false,
+    "description": "Kaos lengan panjang dengan manset karet (rib elastis) di ujung lengan sehingga tangan rapi dan tidak melorot. Cocok untuk kegiatan outdoor, berkendara, seragam kantor/lapangan, atau paduan hijab.",
+    "features": [
+      "Manset Rib Elastis di Pergelangan Tangan",
+      "Bahan Adem & Melindungi Dari Sinar Matahari",
+      "Jahitan Rantai Standar Ekspor",
+      "Cocok Untuk Pria & Wanita (Unisex)"
+    ],
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Hitam Reaktif", "hex": "#111827", "code": "black" },
+      { "name": "Navy Blue", "hex": "#1e3a8a", "code": "navy" },
+      { "name": "Putih Solid", "hex": "#f8fafc", "code": "white" },
+      { "name": "Maroon", "hex": "#881337", "code": "maroon" }
+    ],
+    "stock": {
+      "S": 60,
+      "M": 130,
+      "L": 160,
+      "XL": 90,
+      "XXL": 40
+    }
+  },
+  {
+    "id": "kp-raglan",
+    "name": "Kaos Raglan 3/4 Cotton Combed Distro",
+    "category": "Raglan",
+    "material": "100% Cotton Combed 30s Two-Tone",
+    "gramasi": "145 gr/m2",
+    "price": 45000,
+    "originalPrice": 55000,
+    "rating": 4.7,
+    "soldCount": 610,
+    "badge": "Klasik",
+    "featured": false,
+    "description": "Model raglan klasik dengan potongan lengan diagonal 3/4 (sampai siku). Kombinasi warna badan dan lengan yang kontras dan sporty. Sangat disukai untuk kaos komunitas, outing kantor, maupun gaya kasual.",
+    "features": [
+      "Potongan Raglan 3/4 Sporty",
+      "Kombinasi Dua Warna Menarik",
+      "Bahan 100% Katun Lembut",
+      "Jahitan Dobel Rapi"
+    ],
+    "sizes": ["M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Badan Putih - Lengan Hitam", "hex": "#334155", "code": "white-black" },
+      { "name": "Badan Abu - Lengan Navy", "hex": "#1e3a8a", "code": "grey-navy" },
+      { "name": "Badan Putih - Lengan Merah", "hex": "#b91c1c", "code": "white-red" }
+    ],
+    "stock": {
+      "M": 75,
+      "L": 95,
+      "XL": 80,
+      "XXL": 30
+    }
+  },
+  {
+    "id": "kp-polo",
+    "name": "Kaos Wangki Polo Shirt Pique Premium",
+    "category": "Polo Shirt",
+    "material": "CVC Pique Lacoste Premium",
+    "gramasi": "220 - 230 gr/m2",
+    "price": 58000,
+    "originalPrice": 75000,
+    "rating": 4.9,
+    "soldCount": 740,
+    "badge": "Formal & Kasual",
+    "featured": true,
+    "description": "Kaos kerah polo shirt dengan tekstur pori-pori rajutan pique lacoste yang berkelas. Dilengkapi dengan kancing placket 2 butir dan rib kerah tebal yang tidak gampang terlipat. Pilihan tepat untuk seragam kerja, event, maupun hangout.",
+    "features": [
+      "Bahan Pique Lacoste Tekstur Halus",
+      "Kerah & Manset Lengan Kokoh Rapi",
+      "Placket 2 Kancing Senada",
+      "Tampilan Elegan & Semi-Formal"
+    ],
+    "sizes": ["M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Hitam Solid", "hex": "#111827", "code": "black" },
+      { "name": "Navy Blue", "hex": "#1e3a8a", "code": "navy" },
+      { "name": "Putih Bersih", "hex": "#f8fafc", "code": "white" },
+      { "name": "Maroon", "hex": "#881337", "code": "maroon" },
+      { "name": "Abu Misty", "hex": "#94a3b8", "code": "grey" }
+    ],
+    "stock": {
+      "M": 65,
+      "L": 110,
+      "XL": 95,
+      "XXL": 40
+    }
+  }
+]

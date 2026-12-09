@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+
+.navbar {
+  background: #123b68;
+  color: white;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  font-size: 24px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-menu button {
+  color: white;
+  background: transparent;
+  border: none;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 15px;
+  border-radius: 6px;
+}
+
+.nav-menu button:hover,
+.nav-menu button.active {
+  background: #2874b8;
+}
+
+/* BERANDA */
+
+.home {
+  flex: 1;
+  text-align: center;
+}
+
+.home-content {
+  background: linear-gradient(
+    135deg,
+    #123b68,
+    #2874b8
+  );
+  color: white;
+  padding: 85px 20px;
+}
+
+.home-content h4 {
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.home-content h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.home-content p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.home-content button {
+  margin-top: 25px;
+  padding: 13px 28px;
+  background: #ffd166;
+  color: #123b68;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.home-content button:hover {
+  background: white;
+}
+
+/* KEUNGGULAN */
+
+.keunggulan {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 45px 20px;
+}
+
+.keunggulan div {
+  background: white;
+  padding: 25px;
+  width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #00000015;
+}
+
+.keunggulan h3 {
+  color: #123b68;
+  margin-bottom: 12px;
+}
+
+.keunggulan p {
+  color: #64748b;
+}
+
+/* PRODUK */
+
+.produk {
+  flex: 1;
+  padding: 55px 30px;
+  text-align: center;
+}
+
+.produk h1 {
+  color: #123b68;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.produk > p {
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+.produk-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.produk-card {
+  background: white;
+  width: 280px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #00000015;
+  transition: 0.3s;
+}
+
+.produk-card:hover {
+  transform: translateY(-7px);
+}
+
+.produk-gambar {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.produk-card h2 {
+  color: #123b68;
+  margin-bottom: 12px;
+}
+
+.produk-card p {
+  color: #64748b;
+  line-height: 1.6;
+  min-height: 50px;
+}
+
+.produk-card h3 {
+  color: #e67e22;
+  margin: 18px 0;
+}
+
+.produk-card button {
+  background: #123b68;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.produk-card button:hover {
+  background: #2874b8;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #123b68;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .home-content h1 {
+    font-size: 30px;
+  }
+
+  .keunggulan {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .produk-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grosir Kaos Polos - Fullstack Toko Online</title>
+  <meta name="description" content="Pusat grosir dan eceran kaos polos cotton combed 30s, 24s, oversize, raglan, dan polo shirt standar distro. Kualitas ekspor, jahitan rantai, siap sablon.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👕</text></svg>">
+</head>
+<body>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="top-bar">
+    <div class="container">
+      ✨ <strong>PROMO SPESIAL:</strong> Grosir & Eceran Kaos Polos Berkualitas | Pengiriman ke Seluruh Indonesia | Hubungi WA: <strong>0812-5949-0230</strong>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/" class="brand-logo">
+        <div class="brand-icon">👕</div>
+        <div>
+          <span>KAOS POLOS</span>
+          <span style="display:block; font-size:0.65rem; color:#f5ba13; font-weight:700; letter-spacing:1px; margin-top:-3px;">DISTRO & GROSIR</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#katalog" class="active">Katalog Produk</a></li>
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#panduan-ukuran">Panduan Ukuran</a></li>
+          <li><a href="#lacak-pesanan">Lacak Pesanan</a></li>
+          <li><a href="https://wa.me/6281259490230" target="_blank" style="color: #25d366; font-weight: 700;">WhatsApp Kami</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Area Autentikasi Pelanggan (Masuk / Profil) -->
+        <div id="userNavArea"></div>
+
+        <!-- Tombol Keranjang -->
+        <button class="btn-icon-cart" id="cartBtn" title="Lihat Keranjang">
+          <span>🛒 Keranjang</span>
+          <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+
+        <!-- Tombol Panel Admin -->
+        <a href="/admin.html" class="btn-admin-link" title="Buka Dashboard Admin">
+          ⚙️ Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH USER BANNER -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-banner-card">
+        <div class="banner-img-wrapper">
+          <img src="assets/banner.jpg" alt="Jual Kaos Polos Nyaman Berkualitas dan Terjangkau" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1200&q=80';">
+        </div>
+      </div>
+
+      <!-- HIGHLIGHT FITUR CEPAT -->
+      <div class="hero-quick-bar">
+        <div class="quick-bar-item">
+          <div class="quick-bar-icon">🧵</div>
+          <div>
+            <h4>100% Cotton Combed</h4>
+            <p>Bahan adem, lembut, serap keringat</p>
+          </div>
+        </div>
+        <div class="quick-bar-item">
+          <div class="quick-bar-icon">🪡</div>
+          <div>
+            <h4>Jahitan Rantai Distro</h4>
+            <p>Overdeck 3 jarum standar ekspor</p>
+          </div>
+        </div>
+        <div class="quick-bar-item">
+          <div class="quick-bar-icon">🎨</div>
+          <div>
+            <h4>Siap Segala Jenis Sablon</h4>
+            <p>Pewarnaan reaktif ramah sablon/DTF</p>
+          </div>
+        </div>
+        <div class="quick-bar-item">
+          <div class="quick-bar-icon">🏷️</div>
+          <div>
+            <h4>Tear-Away Label</h4>
+            <p>Mudah dilepas untuk brand Anda sendiri</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK -->
+  <main class="container" id="katalog">
+    <div class="section-header">
+      <span class="section-badge">Katalog Lengkap</span>
+      <h2 class="section-title">Pilihan Kaos Polos Terbaik</h2>
+      <p class="section-subtitle">Tersedia beragam ketebalan bahan, model kerah, dan puluhan pilihan warna solid yang siap dikirim hari ini.</p>
+    </div>
+
+    <!-- FILTER & SEARCH BAR -->
+    <div class="filter-bar">
+      <!-- Kategori Pills -->
+      <div class="category-pills">
+        <button class="pill-btn active" data-category="Semua">Semua</button>
+        <button class="pill-btn" data-category="Lengan Pendek">Lengan Pendek</button>
+        <button class="pill-btn" data-category="Oversize">Oversize 20s</button>
+        <button class="pill-btn" data-category="Lengan Panjang">Lengan Panjang</button>
+        <button class="pill-btn" data-category="Raglan">Raglan 3/4</button>
+        <button class="pill-btn" data-category="Polo Shirt">Polo Shirt</button>
+      </div>
+
+      <!-- Search & Sort -->
+      <div class="search-sort-group">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Cari model atau bahan...">
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="popular">Terpopuler</option>
+          <option value="price-asc">Harga: Termurah</option>
+          <option value="price-desc">Harga: Termahal</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid" id="productGrid">
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 0; color: #64748b;">
+        Memuat katalog kaos polos...
+      </div>
+    </div>
+  </main>
+
+  <!-- KEUNGGULAN SECTION -->
+  <section class="features-section" id="keunggulan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Keunggulan Produk</span>
+        <h2 class="section-title">Mengapa Memilih Kaos Polos Kami?</h2>
+        <p class="section-subtitle">Komitmen kami menghadirkan kenyamanan maksimal dengan harga grosir yang ramah untuk usaha sablon, distro, komunitas, maupun pakaian sehari-hari.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">🌿</div>
+          <h3>100% Katun Combed Murni</h3>
+          <p>Terbuat dari serat kapas alami pilihan tanpa campuran poliester panas. Bahan jatuh, adem, dan menyerap keringat seketika.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">🛡️</div>
+          <h3>Pewarnaan Reaktif</h3>
+          <p>Warna awet, tidak kusam atau pudar meski dicuci berkali-kali. Tidak menimbulkan bau apek dan aman untuk sablon discharge.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">📐</div>
+          <h3>Pola Reguler Fit & Oversize</h3>
+          <p>Ukuran standar lokal yang pas dan proporsional untuk badan pria dan wanita. Kerah rib elastis tidak mudah melar atau keriting.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">🚀</div>
+          <h3>Ready Stock Ribuan Lusin</h3>
+          <p>Kapasitas produksi besar untuk pesanan satuan, seragam kantor, gathering, hingga kebutuhan reseller seluruh Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANDUAN UKURAN (SIZE CHART) -->
+  <section class="container size-chart-section" id="panduan-ukuran">
+    <div class="section-header">
+      <span class="section-badge">Size Chart</span>
+      <h2 class="section-title">Panduan Ukuran Standar (Cm)</h2>
+      <p class="section-subtitle">Pastikan Anda memilih ukuran yang pas sesuai dengan postur tubuh Anda sebelum memesan.</p>
+    </div>
+
+    <div class="size-table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Ukuran</th>
+            <th>Lebar Dada (cm)</th>
+            <th>Panjang Badan (cm)</th>
+            <th>Panjang Lengan (cm)</th>
+            <th>Rekomendasi Berat Badan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>47 cm</td>
+            <td>67 cm</td>
+            <td>20 cm</td>
+            <td>45 - 55 kg</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>50 cm</td>
+            <td>70 cm</td>
+            <td>21 cm</td>
+            <td>55 - 65 kg</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>53 cm</td>
+            <td>73 cm</td>
+            <td>22 cm</td>
+            <td>65 - 75 kg</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>56 cm</td>
+            <td>75 cm</td>
+            <td>23 cm</td>
+            <td>75 - 85 kg</td>
+          </tr>
+          <tr>
+            <td><strong>XXL</strong></td>
+            <td>59 cm</td>
+            <td>77 cm</td>
+            <td>24 cm</td>
+            <td>85 - 95 kg</td>
+          </tr>
+          <tr>
+            <td><strong>3XL</strong></td>
+            <td>62 cm</td>
+            <td>80 cm</td>
+            <td>25 cm</td>
+            <td>95 - 110 kg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align: center; margin-top: 0.75rem; font-size: 0.8rem; color: #64748b;">
+      *Toleransi ukuran jahitan sekitar 1 - 2 cm karena proses potong kain massal.
+    </p>
+  </section>
+
+  <!-- LACAK PESANAN SECTION -->
+  <section class="container" id="lacak-pesanan">
+    <div class="track-section">
+      <div class="track-content">
+        <h2>🔍 Lacak Status Pesanan Anda</h2>
+        <p>Sudah melakukan pemesanan? Masukkan nomor pesanan Anda untuk mengecek status konfirmasi, pengerjaan, dan pengiriman.</p>
+        
+        <div class="track-input-group">
+          <input type="text" id="trackOrderInput" placeholder="Contoh: KP-261101 atau ID pesanan Anda...">
+          <button type="button" id="trackBtn">Lacak Sekarang</button>
+        </div>
+
+        <div class="track-result-card" id="trackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>GROSIR KAOS POLOS</h3>
+        <p>Penyedia kaos polos cotton combed standar distro terpercaya. Melayani pesanan eceran, grosir lusinan, hingga supply brand pakaian di seluruh Indonesia.</p>
+        <div style="display: flex; gap: 0.75rem; font-size: 1.25rem;">
+          <span>📦</span> <span>🚚</span> <span>💳</span> <span>⭐</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu Utama</h4>
+        <ul class="footer-links">
+          <li><a href="#katalog">Katalog Kaos</a></li>
+          <li><a href="#keunggulan">Keunggulan Kami</a></li>
+          <li><a href="#panduan-ukuran">Panduan Size Chart</a></li>
+          <li><a href="#lacak-pesanan">Lacak Pesanan</a></li>
+          <li><a href="/admin.html">Dashboard Admin</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategori Kaos</h4>
+        <ul class="footer-links">
+          <li><a href="#katalog">Combed 30s Reguler</a></li>
+          <li><a href="#katalog">Combed 24s Tebal</a></li>
+          <li><a href="#katalog">Oversize Streetwear 20s</a></li>
+          <li><a href="#katalog">Lengan Panjang Rib</a></li>
+          <li><a href="#katalog">Polo Shirt Lacoste</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak & Pemesanan</h4>
+        <div class="footer-contact-item">
+          <span>📞 WhatsApp:</span>
+          <strong>0812-5949-0230</strong>
+        </div>
+        <div class="footer-contact-item">
+          <span>✉️ Email:</span>
+          <strong>Sofyan_ardi@gmail.com</strong>
+        </div>
+        <div class="footer-contact-item">
+          <span>🕒 Jam Operasional:</span>
+          <span>Senin - Sabtu: 08.00 - 21.00 WIB</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>📍 Pengiriman:</span>
+          <span>Siap kirim via JNE, J&T, SiCepat, Wahana, Cargo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Grosir Kaos Polos. Nyaman, Berkualitas, dan Terjangkau. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODALS & DRAWERS
+       ========================================== -->
+
+  <!-- MODAL AUTHENTICATION (LOGIN / REGISTER) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box" style="max-width: 450px; padding: 2rem;">
+      <button class="modal-close-btn">&times;</button>
+      
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">
+        <button id="authTabLogin" onclick="switchAuthTab('login')" style="flex: 1; padding: 0.5rem; font-weight: 700; border: none; background: none; cursor: pointer; color: #0b2f87; border-bottom: 3px solid #0b2f87; margin-bottom: -0.65rem;">
+          Masuk
+        </button>
+        <button id="authTabRegister" onclick="switchAuthTab('register')" style="flex: 1; padding: 0.5rem; font-weight: 700; border: none; background: none; cursor: pointer; color: #64748b;">
+          Daftar Akun
+        </button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="loginFormContainer">
+        <form id="loginForm">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="loginEmail">Email Terdaftar</label>
+            <input type="email" id="loginEmail" placeholder="nama@email.com" required style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="loginPassword">Kata Sandi</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <button type="submit" style="width: 100%; background: #0b2f87; color: #fff; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; cursor: pointer;">
+            Masuk ke Akun
+          </button>
+          <div style="margin-top: 1rem; text-align: center; font-size: 0.8rem; color: #64748b;">
+            Akun contoh: <code>budi@gmail.com</code> / <code>user123</code>
+          </div>
+        </form>
+      </div>
+
+      <!-- FORM REGISTER -->
+      <div id="registerFormContainer" style="display: none;">
+        <form id="registerForm">
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="regName">Nama Lengkap *</label>
+            <input type="text" id="regName" placeholder="Contoh: Budi Santoso" required style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="regEmail">Alamat Email *</label>
+            <input type="email" id="regEmail" placeholder="nama@email.com" required style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="regPassword">Kata Sandi *</label>
+            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="regPhone">No. WhatsApp</label>
+            <input type="tel" id="regPhone" placeholder="081234567890" style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="regAddress">Alamat Lengkap</label>
+            <textarea id="regAddress" rows="2" placeholder="Nama Jalan, Kota/Kabupaten, Kode Pos" style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+          </div>
+          <button type="submit" style="width: 100%; background: #f5ba13; color: #0f172a; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; cursor: pointer;">
+            Daftar Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT PESANAN SAYA -->
+  <div class="modal-backdrop" id="myOrdersModal">
+    <div class="modal-box" style="max-width: 600px; padding: 2rem;">
+      <button class="modal-close-btn">&times;</button>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <span style="font-size: 1.5rem;">📦</span>
+        <h3 style="color: #0b2f87; font-size: 1.25rem; font-weight: 800;">Riwayat Pesanan Saya</h3>
+      </div>
+      <div id="myOrdersList" style="max-height: 60vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="modal-backdrop" id="productDetailModal">
+    <div class="modal-box" style="max-width: 760px;">
+      <button class="modal-close-btn" title="Tutup">&times;</button>
+      
+      <div class="modal-product-layout">
+        <!-- Visual Kaos -->
+        <div class="product-modal-image-col">
+          <div id="modalTshirtPreview"></div>
+          <div class="selected-color-label" id="modalSelectedColorName">Warna: Hitam Reaktif</div>
+          <div id="modalStockInfo" style="margin-top: 0.75rem; font-size: 0.85rem;"></div>
+        </div>
+
+        <!-- Info & Pilihan Varian -->
+        <div class="modal-product-info">
+          <span style="font-size: 0.8rem; font-weight: 700; color: #0b2f87; text-transform: uppercase;" id="modalProductCategory">Kategori</span>
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin: 0.25rem 0;" id="modalProductTitle">Nama Produk</h2>
+          <div id="modalProductRating" style="margin-bottom: 0.75rem; font-weight: 600; color: #d97706; font-size: 0.85rem;"></div>
+
+          <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1rem;">
+            <span style="font-size: 1.5rem; font-weight: 800; color: #0b2f87;" id="modalProductPrice">Rp 0</span>
+            <span style="font-size: 0.9rem; color: #94a3b8; text-decoration: line-through;" id="modalProductOriginalPrice"></span>
+          </div>
+
+          <p style="font-size: 0.85rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;" id="modalProductDesc"></p>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 1.25rem; font-size: 0.8rem;">
+            <div><strong>Bahan:</strong> <span id="modalProductMaterial"></span></div>
+            <div><strong>Gramasi:</strong> <span id="modalProductGramasi"></span></div>
+          </div>
+
+          <!-- Pilihan Warna -->
+          <div class="option-group-label">Pilih Warna Kaos:</div>
+          <div class="color-picker-chips" id="modalColorChips"></div>
+
+          <!-- Pilihan Ukuran -->
+          <div class="option-group-label">
+            <span>Pilih Ukuran:</span>
+            <a href="#panduan-ukuran" onclick="closeProductModal()" style="font-size: 0.75rem; color: #0b2f87; text-decoration: underline;">Lihat Size Chart</a>
+          </div>
+          <div class="size-picker-chips" id="modalSizeChips"></div>
+
+          <!-- Jumlah Beli -->
+          <div class="option-group-label">Jumlah Pembelian:</div>
+          <div class="quantity-control">
+            <button class="qty-btn" id="qtyMinus">-</button>
+            <input type="number" class="qty-input" id="qtyInput" value="1" min="1">
+            <button class="qty-btn" id="qtyPlus">+</button>
+            <span style="font-size: 0.8rem; color: #64748b; margin-left: 0.5rem;">pcs</span>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="modal-actions">
+            <button type="button" class="btn-add-cart" id="btnAddToCart">
+              + Tambah Keranjang
+            </button>
+            <button type="button" class="btn-buy-now" id="btnBuyNow">
+              Beli Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SLIDE-OVER DRAWER -->
+  <div class="modal-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>🛒 Keranjang Belanja (<span id="cartTotalItemsCount">0</span>)</h3>
+      <button class="modal-close-btn" id="closeCartBtn" style="position: static;">&times;</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartItemList"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal Kaos:</span>
+        <strong id="cartSubtotal">Rp 0</strong>
+      </div>
+      <div class="cart-summary-row" style="font-size: 0.8rem;">
+        <span>Ongkir:</span>
+        <span>Flat Rp 15.000 ke seluruh Indonesia</span>
+      </div>
+      <button class="btn-checkout" id="btnOpenCheckout">
+        Lanjut ke Pembayaran & WhatsApp ➔
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box checkout-modal-box">
+      <button class="modal-close-btn">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <span style="font-size: 1.8rem;">📝</span>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0b2f87;">Formulir Pengiriman & Checkout</h2>
+        <p style="font-size: 0.85rem; color: #64748b;">Lengkapi data di bawah ini untuk konfirmasi pesanan via WhatsApp</p>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="checkout-form-grid">
+          <div class="form-group">
+            <label for="custName">Nama Lengkap Pemesan *</label>
+            <input type="text" id="custName" placeholder="Contoh: rina" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone">No. WhatsApp / HP Aktif *</label>
+            <input type="tel" id="custPhone" placeholder="Contoh: 081234567890" required>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="custAddress">Alamat Lengkap Pengiriman *</label>
+            <textarea id="custAddress" rows="2" placeholder="Nama Jalan, Nomor Rumah, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten, Kode Pos" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="custCourier">Pilihan Ekspedisi Pengiriman</label>
+            <select id="custCourier">
+              <option value="J&T Express">J&T Express (Rekomendasi Cepat)</option>
+              <option value="JNE Reguler">JNE Reguler / YES</option>
+              <option value="SiCepat">SiCepat Ekspres</option>
+              <option value="Anteraja">Anteraja</option>
+              <option value="Wahana / Cargo">Kargo (Untuk Pesanan Jumlah Besar / Lusinan)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="custPayment">Metode Pembayaran</label>
+            <select id="custPayment">
+              <option value="Transfer Bank (BCA)">Transfer Bank BCA</option>
+              <option value="Transfer Bank (Mandiri)">Transfer Bank Mandiri</option>
+              <option value="Transfer Bank (BRI)">Transfer Bank BRI</option>
+              <option value="QRIS (Gopay/OVO/ShopeePay/Dana)">QRIS Semua Dompet Digital</option>
+              <option value="COD / Bayar di Tempat">COD (Bayar di Tempat)</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="custNotes">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="custNotes" placeholder="Contoh: Packing double plastik / jangan salah warna ya kak">
+          </div>
+        </div>
+
+        <!-- Ringkasan Item & Biaya -->
+        <div class="checkout-summary-box">
+          <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b;">Rincian Pesanan:</h4>
+          <div id="checkoutSummaryItems" style="max-height: 120px; overflow-y: auto; margin-bottom: 0.75rem;"></div>
+          
+          <div class="cart-summary-row">
+            <span>Subtotal Produk:</span>
+            <strong id="checkoutSubtotal">Rp 0</strong>
+          </div>
+          <div class="cart-summary-row">
+            <span>Biaya Pengiriman (Ongkir Flat):</span>
+            <strong id="checkoutShipping">Rp 15.000</strong>
+          </div>
+          <div class="cart-summary-total">
+            <span>Total Pembayaran:</span>
+            <span id="checkoutGrandTotal" style="color: #0b2f87;">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-confirm-order" id="btnSubmitOrder">
+          <span>Kirim Pesanan & Hubungkan ke WhatsApp</span>
+          <span>💬</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PESANAN BERHASIL -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-box" style="text-align: center; padding: 2.5rem 2rem;">
+      <div style="width: 72px; height: 72px; background: #d1fae5; color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.25rem;">
+        ✓
+      </div>
+
+      <h2 style="font-size: 1.5rem; font-weight: 800; color: #0b2f87; margin-bottom: 0.5rem;">Pesanan Berhasil Disimpan!</h2>
+      <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Terima kasih <strong id="successCustomerName"></strong>, pesanan Anda telah tersimpan di sistem kami.</p>
+
+      <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.75rem; text-align: left;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="color: #64748b; font-size: 0.85rem;">Nomor Pesanan (Order ID):</span>
+          <strong id="successOrderId" style="color: #0b2f87; font-size: 1.05rem;"></strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="color: #64748b; font-size: 0.85rem;">Total Tagihan:</span>
+          <strong id="successTotalPayment" style="color: #10b981; font-size: 1.1rem;"></strong>
+        </div>
+        <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">
+          Simpan nomor pesanan ini untuk melacak status kaos Anda di website kami kapan saja.
+        </div>
+      </div>
+
+      <p style="font-size: 0.9rem; color: #334155; margin-bottom: 1.25rem;">
+        Klik tombol hijau di bawah ini untuk langsung membuka WhatsApp dan mengirim rincian pesanan ke Admin:
+      </p>
+
+      <button type="button" class="btn-confirm-order" id="btnOpenWhatsApp" style="font-size: 1.05rem; padding: 1rem;">
+        <span>Buka WhatsApp Sekarang (0812-5949-0230)</span>
+        <span>📲</span>
+      </button>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" onclick="document.getElementById('successModal').classList.remove('active')" style="background: none; border: none; color: #64748b; font-size: 0.85rem; cursor: pointer; text-decoration: underline;">
+          Tutup & Lanjut Belanja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="js/app.js"></script>
+</body>
+</html>

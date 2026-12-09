@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Grosir Kaos Polos</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+</head>
+<body>
+
+  <!-- ADMIN LOGIN SCREEN (Tampil jika belum login) -->
+  <div id="adminLoginScreen" style="display: none; position: fixed; inset: 0; background: #0f172a; z-index: 999; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 420px; padding: 2.5rem 2rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); text-align: center;">
+      <div style="width: 56px; height: 56px; background: #0b2f87; color: #f5ba13; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.25rem;">
+        ⚙️
+      </div>
+      <h2 style="font-size: 1.35rem; font-weight: 800; color: #0b2f87; margin-bottom: 0.35rem;">Login Admin Toko</h2>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.5rem;">Masuk untuk mengelola katalog, stok kaos, dan pesanan pembeli.</p>
+
+      <div id="adminLoginError" style="display: none; background: #fee2e2; color: #b91c1c; padding: 0.65rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; font-weight: 600;"></div>
+
+      <form id="adminLoginForm" style="text-align: left;">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Email Admin</label>
+          <input type="email" id="adminEmail" value="admin@kaospolos.com" required style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kata Sandi</label>
+          <input type="password" id="adminPassword" value="admin123" required style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+        </div>
+
+        <button type="submit" style="width: 100%; background: #0b2f87; color: #ffffff; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s;">
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed #e2e8f0; font-size: 0.8rem; color: #64748b;">
+        <a href="/" style="color: #0b2f87; text-decoration: none; font-weight: 600;">← Kembali ke Toko Online</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD CONTAINER -->
+  <div id="adminDashboardContainer" style="display: flex; width: 100%; min-height: 100vh;">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <span style="font-size: 1.6rem;">👕</span>
+        <div class="admin-sidebar-logo">
+          GROSIR KAOS
+          <small>Admin Panel v2.0</small>
+        </div>
+      </div>
+
+      <ul class="admin-nav">
+        <li class="admin-nav-item">
+          <a class="admin-nav-link active" data-tab="orders">
+            <span>📦</span>
+            <span>Daftar Pesanan</span>
+          </a>
+        </li>
+        <li class="admin-nav-item">
+          <a class="admin-nav-link" data-tab="products">
+            <span>🏷️</span>
+            <span>Katalog Produk</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="admin-nav-footer">
+        <a href="/" target="_blank" class="btn-view-store" style="margin-bottom: 0.75rem;">
+          🛒 Buka Toko Online ➔
+        </a>
+        <button id="adminLogoutBtn" style="width: 100%; background: #334155; color: #ef4444; border: 1px solid #475569; padding: 0.55rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer;">
+          🚪 Keluar (Logout)
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Panel Manajemen Kaos Polos</h1>
+        <div class="admin-topbar-profile">
+          <span>Admin: Sofyan Ardi (0812-5949-0230)</span>
+          <span style="background: #10b981; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+        </div>
+      </header>
+
+      <div class="admin-content-area">
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #dbeafe; color: #1e40af;">💰</div>
+            <div class="stat-info">
+              <p>Total Omset Penjualan</p>
+              <h3 id="statTotalRevenue">Rp 0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #fef3c7; color: #b45309;">📋</div>
+            <div class="stat-info">
+              <p>Total Pesanan</p>
+              <h3 id="statTotalOrders">0 Pesanan</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #fee2e2; color: #b91c1c;">⏳</div>
+            <div class="stat-info">
+              <p>Perlu Diproses</p>
+              <h3 id="statPendingOrders">0 Perlu Diproses</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #d1fae5; color: #047857;">👕</div>
+            <div class="stat-info">
+              <p>Total Kaos Terjual</p>
+              <h3 id="statSoldItems">0 Pcs</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 1: ORDERS -->
+        <section id="sectionOrders">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>📦 Kelola Pesanan Masuk (SQLite Database)</h2>
+              <div class="admin-card-actions">
+                <label style="font-size: 0.85rem; font-weight: 600; color: #64748b;">Filter Status:</label>
+                <select id="orderStatusFilter" style="padding: 0.45rem 0.75rem; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Dikirim">Dikirim</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Dibatalkan">Dibatalkan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>No. Pesanan & Waktu</th>
+                    <th>Data Pemesan</th>
+                    <th>Item yang Dipesan</th>
+                    <th>Total Tagihan</th>
+                    <th>Status Pesanan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem;">Memuat data pesanan...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: PRODUCTS -->
+        <section id="sectionProducts" style="display: none;">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>🏷️ Daftar Produk & Stok Kaos Polos</h2>
+              <div class="admin-card-actions">
+                <button class="btn-primary-admin" id="btnAddNewProduct">
+                  <span>+</span> <span>Tambah Kaos Baru</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Nama Kaos & Bahan</th>
+                    <th>Kategori</th>
+                    <th>Harga Satuan</th>
+                    <th>Total Stok</th>
+                    <th>Terjual</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem;">Memuat daftar produk...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT PRODUK -->
+  <div class="modal-admin-backdrop" id="productFormModal">
+    <div class="modal-admin-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3 id="productModalTitle" style="color: #0b2f87; font-size: 1.2rem; font-weight: 800;">Tambah Produk Kaos</h3>
+        <button type="button" onclick="document.getElementById('productFormModal').classList.remove('active')" style="background: none; border: none; font-size: 1.4rem; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="productForm">
+        <div class="form-row">
+          <label>Nama Produk Kaos *</label>
+          <input type="text" id="prodName" placeholder="Contoh: Kaos Polos Cotton Combed 30s" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-row">
+            <label>Kategori *</label>
+            <select id="prodCategory" required>
+              <option value="Lengan Pendek">Lengan Pendek</option>
+              <option value="Oversize">Oversize</option>
+              <option value="Lengan Panjang">Lengan Panjang</option>
+              <option value="Raglan">Raglan</option>
+              <option value="Polo Shirt">Polo Shirt</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Badge Label</label>
+            <input type="text" id="prodBadge" placeholder="Contoh: Terlaris / Promo">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-row">
+            <label>Harga Jual (Rp) *</label>
+            <input type="number" id="prodPrice" placeholder="Contoh: 35000" required>
+          </div>
+
+          <div class="form-row">
+            <label>Harga Coret / Asli (Rp)</label>
+            <input type="number" id="prodOriginalPrice" placeholder="Contoh: 45000">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-row">
+            <label>Spesifikasi Bahan</label>
+            <input type="text" id="prodMaterial" placeholder="Contoh: 100% Cotton Combed 30s Reaktif">
+          </div>
+
+          <div class="form-row">
+            <label>Gramasi Kain</label>
+            <input type="text" id="prodGramasi" placeholder="Contoh: 140 - 150 gr/m2">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Stok Per Ukuran (Pcs):</label>
+          <div class="stock-grid-inputs">
+            <div class="stock-col">
+              <span>S</span>
+              <input type="number" id="stockS" value="50" min="0">
+            </div>
+            <div class="stock-col">
+              <span>M</span>
+              <input type="number" id="stockM" value="50" min="0">
+            </div>
+            <div class="stock-col">
+              <span>L</span>
+              <input type="number" id="stockL" value="50" min="0">
+            </div>
+            <div class="stock-col">
+              <span>XL</span>
+              <input type="number" id="stockXL" value="50" min="0">
+            </div>
+            <div class="stock-col">
+              <span>XXL</span>
+              <input type="number" id="stockXXL" value="50" min="0">
+            </div>
+            <div class="stock-col">
+              <span>3XL</span>
+              <input type="number" id="stock3XL" value="20" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Deskripsi Produk</label>
+          <textarea id="prodDescription" rows="3" placeholder="Tuliskan keunggulan dan spesifikasi lengkap kaos..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" onclick="document.getElementById('productFormModal').classList.remove('active')" style="padding: 0.6rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer;">
+            Batal
+          </button>
+          <button type="submit" class="btn-primary-admin" style="padding: 0.6rem 1.25rem;">
+            Simpan Produk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PESANAN -->
+  <div class="modal-admin-backdrop" id="orderDetailModal">
+    <div class="modal-admin-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="color: #0b2f87; font-size: 1.15rem; font-weight: 800;">Rincian Lengkap Pesanan</h3>
+        <button type="button" onclick="document.getElementById('orderDetailModal').classList.remove('active')" style="background: none; border: none; font-size: 1.4rem; cursor: pointer;">&times;</button>
+      </div>
+      <div id="orderDetailContent"></div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
